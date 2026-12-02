@@ -16,10 +16,10 @@ wheel_diameter = 8.6
 wheel_base = 24.5
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.4)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.4)
-motorleftfull.set_step_mode("half")
-motorrightfull.set_step_mode("half")
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=1)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=1)
+motorleftfull.set_step_mode("full")
+motorrightfull.set_step_mode("full")
 
 
 robot = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
@@ -39,7 +39,6 @@ _thread.start_new_thread(scan_sensors, ())
 try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
-        print(sensors.PID_gloval)
         
 finally:
     scan_running = False

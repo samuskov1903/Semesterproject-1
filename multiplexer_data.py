@@ -52,7 +52,7 @@ class Multiplexer_data:
         for _ in range(i):
             self.select_pinners(4,self.s_pins)
             sensor_data.append(self.sensor_pin.read_u16())
-            sleep_us(1)
+            #sleep_us(1)
         return sensor_data
 
     def bin_scan_all_sensors(self):
