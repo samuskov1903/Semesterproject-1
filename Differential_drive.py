@@ -109,6 +109,8 @@ class differentieldrive :
                     sleep(delay)
         finally:
             self.stop()
+            
+            
     def follow_line(self, robotmicro, 
                     move_delay, move_amount, ldrright, 
                     ldrleft, switch, threshold, turn_delay, turn_amount, ratio,):
@@ -118,6 +120,8 @@ class differentieldrive :
             elif ldrleft.bin_read(switch, threshold) == 0:
                 robotmicro.turn_curve_cm(turn_amount, "right", turn_delay, ratio)
             self.move_dist(move_amount, "forward", move_delay)
+            
+            
     def drive_to_junction(self, direction, delay, robotmicro, ldrleft, ldrright, sensor_wheel_distance=16, switch=30000, threshold=2000):
         turned = False
         if direction == "left" :
