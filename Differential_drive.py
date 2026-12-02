@@ -191,9 +191,9 @@ class differentieldrive :
         self.count_R += 1
         self.count_L += 1
 
-        if adjust > 0.1:
+        if adjust > 0:
             self.count_L = self.count_L - abs(adjust)
-        elif adjust < -0.1:
+        elif adjust < 0:
             self.count_R = self.count_R - abs(adjust)
 
         if self.count_R >= 1:
