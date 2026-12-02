@@ -39,6 +39,7 @@ _thread.start_new_thread(scan_sensors, ())
 try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
+        print(sensors.PID_gloval)
         
 finally:
     scan_running = False
