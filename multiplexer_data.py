@@ -18,6 +18,7 @@ class Multiplexer_data:
             i.value(1)
         self.PID_value_list=[-6,-2,-1,1,2,6]
         self.PID_gloval=0
+        self.PID_calc=0
 
     def select_pinners(self, p, pins): #function for selecting "p"th output in the multiplexer (remember to count from zero)
         bin_output = '{0:03b}'.format(p) #converting the output number to binary for multiplex select
@@ -73,14 +74,14 @@ class Multiplexer_data:
         else: return 1
 
     def new_PID_scan(self): #function collecting data from all sensors, returning as list
-        PID_val=0 #clear list, ready for data
+        self.PID_calc=0 #clear list, ready for data
         for i in range(self.sensor_count): #repeat for every sensor
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            PID_val+=self.sensor_pin.read_u16()*self.PID_value_list[i]
-        PID_val/=300000
-        if PID_val<1 and PID_val>-1: self.PID_gloval=PID_val
-        elif PID_val<-1: self.PID_gloval=-1
+            self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
+        self.PID_calc/=300000
+        if self.PID_calc>1 or self.PID_calc<-1: self.PID_gloval=self.PID_calc
+        elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1
 
 
