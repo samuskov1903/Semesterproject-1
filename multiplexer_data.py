@@ -16,7 +16,7 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[-8,-2,-1,1,2,8]
+        self.PID_value_list=[-6,-2,-1,1,2,6]
         self.PID_gloval=0
         self.PID_calc=0
 
