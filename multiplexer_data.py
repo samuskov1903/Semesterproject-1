@@ -72,7 +72,7 @@ class Multiplexer_data:
         else: return 1
 
     def new_PID_scan(self): #function collecting data from all sensors, returning as list
-        PID_val=(0) #clear list, ready for data
+        PID_val=0 #clear list, ready for data
         for i in range(self.sensor_count): #repeat for every sensor
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
