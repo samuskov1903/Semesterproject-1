@@ -107,6 +107,7 @@ class differentieldrive :
                     sleep(delay)
         finally:
             self.stop()
+            
     def turn_curve_bedre(self, tid, delay_left, delay_right):
         time_event_left = ticks_us()
         time_event_right = ticks_us()
@@ -134,10 +135,8 @@ class differentieldrive :
             elif ldrleft.bin_read(switch, threshold) == 0:
                 robotmicro.turn_curve_cm(turn_amount, "right", turn_delay, ratio)
             self.move_dist(move_amount, "forward", move_delay)
-    
-    def drive_to_junction_follow_line_6_sensor(self, direction, delay, robotmicro, multiplexer, sensorwheeldistance=24):
-        print("Ballls")
-    
+            
+            
     def drive_to_junction(self, direction, delay, robotmicro, ldrleft, ldrright, sensor_wheel_distance=16, switch=30000, threshold=2000):
         turned = False
         if direction == "left" :
