@@ -1,4 +1,5 @@
-from time import sleep, sleep_ms, time_ns
+import _thread
+from time import sleep, time_ns
 from sensor import Sensor
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
@@ -34,14 +35,41 @@ motorrightmicro.set_step_mode(4)
 
 robot = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
 
-sensors = Multiplexer_data()
+sensors = Multiplexer_data(0)
 
-# tog 5.31 sekunder før optimering
+latest_adjust = 0.0
+scan_error = None
+scan_running = True
+scan_lock = _thread.allocate_lock()
 
-while True:
-    adjust = sensors.new_PID_scan()
-    #robot.acumelator_drive(adjust)
-    print(adjust)
+def scan_sensors():
+    global latest_adjust, scan_error
+    while scan_running:
+        try:
+            new_adjust = sensors.new_PID_scan()
+        except Exception as error:
+            scan_lock.acquire()
+            scan_error = repr(error)
+            scan_lock.release()
+            return
 
+        scan_lock.acquire()
+        latest_adjust = new_adjust
+        scan_lock.release()
 
-robot.stop()
+_thread.start_new_thread(scan_sensors, ())
+
+try:
+    while True:
+        scan_lock.acquire()
+        adjust = latest_adjust
+        error = scan_error
+        scan_lock.release()
+
+        if error is not None:
+            raise RuntimeError("Sensor scanning failed: " + error)
+
+        robot.acumelator_drive(adjust)
+finally:
+    scan_running = False
+    robot.stop()
