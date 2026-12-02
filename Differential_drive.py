@@ -12,6 +12,8 @@ class differentieldrive :
         self.wheel_base = wheel_base
         self.wheel_circumfrence = self.wheel_base * math.pi
         self.wheel_rev = self.wheel_circumfrence/(self.wheel_dia*math.pi)
+        self.count_R = 1
+        self.count_L = 1
 
 
     def stop(self):
@@ -164,3 +166,33 @@ class differentieldrive :
             self.turn_on_point_robot_angle(180, "left", delay)
         self.stop()
         
+    def race_car_drive(self,duration, adjust):
+        time_end=time()+duration
+        while time_end > time():
+            while time_event<time_ns():
+                accumulator_left = accumulator_left + 1
+                accumulator_right = accumulator_right + 1
+
+                if pid_value>0:
+                    accumulator_left = accumulator_left - pid_value
+                else:
+                    accumulator_right = accumulator_right + pid_value
+
+                if accumulator_left>1:
+                    left_motor.step_once()
+                    accumulator_left = accumulator_left -1
+
+                if accumulator_right>1:
+                    right_motor.step_once()
+                    accumulator_right = accumulator_right -1
+                    
+    def acumelator_drive(self, adjust ):
+        self.count_R = self.count_R + adjust
+        self.count_L = self.count_L - adjust
+
+        if self.count_R >= 1:
+            self.motorright.step_once("forward")
+        
+        if self.count_L >= 1:
+            self.motorleft.step_once("forward")
+            
