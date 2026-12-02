@@ -6,7 +6,7 @@ Bedre=Multiplexer_data()
 
 
 start=time_ns()
-for _ in range(2000):
-    Bedre.new_PID_scan()
+for _ in range(2):
+    print(Bedre.new_PID_scan())
 end=time_ns()
 print((end-start)/1000000)

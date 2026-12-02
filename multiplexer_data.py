@@ -76,8 +76,8 @@ class Multiplexer_data:
         for i in range(self.sensor_count): #repeat for every sensor
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            PID_val+=self.sensor_pin.read_u16()*self.PID_value_list[i] #append sensor data, n'th sensor outputs to n'th slot in list
-        PID_val/3000000
+            PID_val+=self.sensor_pin.read_u16()*self.PID_value_list[i]
+        PID_val/=3000000
         if PID_val<1 and PID_val>-1: return PID_val
         elif PID_val<-1: return -1
         else: return 1
