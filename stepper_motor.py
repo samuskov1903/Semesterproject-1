@@ -32,6 +32,20 @@ class StepperMotor:
         self.sequence = self.modes[self.current_mode]
         self.step_index = 0
         self.total_steps = 0
+        self.precompute()
+
+    def precompute(self):
+        conv_steps = []
+        for step in self.sequence:
+            conv_step = []
+            for duty_cycle in step:
+                conv_step.append(int(duty_cycle * 65535))
+            conv_steps.append(conv_step)
+        self.pwm_sequence = conv_steps
+
+    def _set_pwm_step(self, step):
+        for output, duty_cycle in zip(self.outputs, step):
+            output.duty_u16(duty_cycle)
 
     def set_step_mode(self, mode):
         if isinstance(mode, int):
@@ -45,6 +59,7 @@ class StepperMotor:
 
         self.sequence = self.modes[self.current_mode]
         self.step_index = 0
+        self.precompute()
 
     def set_step(self, step):
         for output, duty_cycle in zip(self.outputs, step):
@@ -52,9 +67,9 @@ class StepperMotor:
 
     def step_once(self, direction="forward"):
         if direction not in ("forward", "backward"):
-            raise ValueError("Fejl: Retningen skal være 'forward' eller 'backward'.")
+            raise ValueError("Fehler: Retningen skal være 'forward' eller 'backward'.")
 
-        self.set_step(self.sequence[self.step_index])
+        self._set_pwm_step(self.pwm_sequence[self.step_index])
         if direction == "forward":
             self.step_index = (self.step_index + 1) % len(self.sequence)
             self.total_steps += 1

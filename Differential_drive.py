@@ -12,8 +12,8 @@ class differentieldrive :
         self.wheel_base = wheel_base
         self.wheel_circumfrence = self.wheel_base * math.pi
         self.wheel_rev = self.wheel_circumfrence/(self.wheel_dia*math.pi)
-        self.count_R = 1
-        self.count_L = 1
+        self.count_R = float(0)
+        self.count_L = float(0)
 
 
     def stop(self):
@@ -186,13 +186,21 @@ class differentieldrive :
                     right_motor.step_once()
                     accumulator_right = accumulator_right -1
                     
-    def acumelator_drive(self, adjust ):
-        self.count_R = self.count_R + adjust
-        self.count_L = self.count_L - adjust
+    def acumelator_drive(self, adjust):
+
+        self.count_R += 1
+        self.count_L += 1
+
+        if adjust > 0.1:
+            self.count_L = self.count_L - abs(adjust)
+        elif adjust < -0.1:
+            self.count_R = self.count_R - abs(adjust)
 
         if self.count_R >= 1:
             self.motorright.step_once("forward")
+            self.count_R -= 1
         
         if self.count_L >= 1:
             self.motorleft.step_once("forward")
-            
+            self.count_L -= 1 
+        
