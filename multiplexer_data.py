@@ -63,3 +63,9 @@ class Multiplexer_data:
                 sensor_data.append(0)
         return sensor_data #returns list of all data ready for processing
 
+
+    def PID_scan_all_sensors(self):
+        val=sum(a*b for a,b in zip(self.scan_all_sensors(),self.PID_value_list))/300000
+        if val<1 and val>-1: return val
+        elif val<-1: return -1
+        else: return 1
