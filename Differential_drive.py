@@ -111,8 +111,8 @@ class differentieldrive :
         time_event_left = ticks_us()
         time_event_right = ticks_us()
         time_start = ticks_us() + tid*1000000
-        delay_left_us = delay_left
-        delay_right_us = delay_right
+        delay_left_us = delay_left*1000000
+        delay_right_us = delay_right*1000000
         try:
             while time_start >= time_event_left or time_start >= time_event_right:
                 if time_event_left <= ticks_us():
