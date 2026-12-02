@@ -80,8 +80,8 @@ class Multiplexer_data:
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
             self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
         self.PID_calc/=300000
-        if self.PID_calc>1 or self.PID_calc<-1: self.PID_gloval=self.PID_calc
-        elif self.PID_calc<-1: self.PID_gloval=-1
+        if self.PID_calc<1 and self.PID_calc>-1: self.PID_gloval=self.PID_calc
+        elif self.PID_calc>-1: self.PID_gloval=-1
         else: self.PID_gloval=1
 
 
