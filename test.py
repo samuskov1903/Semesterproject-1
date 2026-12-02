@@ -1,4 +1,12 @@
-from stepper_motor import StepperMotor
+from multiplexer_data import Multiplexer_data
 
-motor = StepperMotor([1,2,3,4])
-print(motor.generate_microstep_sequence(2))
+from time import time_ns
+
+Bedre=Multiplexer_data()
+
+
+start=time_ns()
+for _ in range(2000):
+    Bedre.new_PID_scan()
+end=time_ns()
+print((end-start)/1000000)
