@@ -23,8 +23,8 @@ ldrright = Sensor(sensor2_pin, sensor2_led_pin)
 ldrright.light_led("on")
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.3)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.3)
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.2)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.2)
 motorleftmicro = StepperMotor(leftmotor_pins, pwm_pct=0.2)
 motorrightmicro = StepperMotor(rightmotor_pins, pwm_pct=0.2)
 motorleftfull.set_step_mode("full")
@@ -38,11 +38,10 @@ sensors = Multiplexer_data()
 
 # tog 5.31 sekunder før optimering
 
-start = time_ns()
-for i in range(1000):
-    adjust = sensors.PID_scan_all_sensors()
-    robot.acumelator_drive(adjust)
+while True:
+    adjust = sensors.new_PID_scan()
+    #robot.acumelator_drive(adjust)
+    print(adjust)
 
-end = time_ns()
-print((end-start)/1000000)
+
 robot.stop()
