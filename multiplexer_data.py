@@ -16,6 +16,7 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
+        self.PID_value_list=[-8,-2,-1,1,2,8]
 
     def select_pinners(self, p, pins): #function for selecting "p"th output in the multiplexer (remember to count from zero)
         bin_output = '{0:03b}'.format(p) #converting the output number to binary for multiplex select
