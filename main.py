@@ -42,11 +42,11 @@ def scan_sensors():
 
 _thread.start_new_thread(scan_sensors, ())
 
-"""try:
+try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
         
 finally:
     scan_running = False
-    robot.stop()"""
+    robot.stop()
 
