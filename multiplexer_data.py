@@ -25,53 +25,6 @@ class Multiplexer_data:
         for i in range(3): #binary 7 is 3 digits (1 1 1)
             pins[i].value(int(list(bin_output)[i])) #first pin sets value as first number, second pin sets value as second number....
 
-    def scan_one_sensor(self, sensor):
-        self.select_pinners(sensor,self.s_pins)
-        sleep_us(self.delay_us)
-        return self.sensor_pin.read_u16()
-
-    def scan_selected_sensors(self,sensors):
-        sensor_data=[]
-        for i in sensors:
-            self.select_pinners(i,self.s_pins)
-            sleep_us(self.delay_us)
-            sensor_data.append(self.sensor_pin.read_u16())
-        return sensor_data
-
-    def scan_all_sensors(self): #function collecting data from all sensors, returning as list
-        sensor_data=[] #clear list, ready for data
-        for i in range(self.sensor_count): #repeat for every sensor
-            self.select_pinners(i,self.s_pins)
-            sleep_us(self.delay_us) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            sensor_data.append(self.sensor_pin.read_u16()) #append sensor data, n'th sensor outputs to n'th slot in list
-        return sensor_data #returns list of all data ready for processing
-
-    def delay_test(self,i):
-        sensor_data=[]
-        self.select_pinners(7,self.s_pins)
-        for _ in range(i):
-            self.select_pinners(4,self.s_pins)
-            sensor_data.append(self.sensor_pin.read_u16())
-            #sleep_us(1)
-        return sensor_data
-
-    def bin_scan_all_sensors(self):
-        sensor_data=[] #clear list, ready for data
-        for i in range(self.sensor_count): #repeat for every sensor
-            self.select_pinners(i,self.s_pins)
-            sleep_us(self.delay_us) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            if self.sensor_pin.read_u16()<=self.switch_value:
-                sensor_data.append(1)
-            else:
-                sensor_data.append(0)
-        return sensor_data #returns list of all data ready for processing
-
-
-    def PID_scan_all_sensors(self):
-        val=sum(a*b for a,b in zip(self.scan_all_sensors(),self.PID_value_list))/300000
-        if val<1 and val>-1: return val
-        elif val<-1: return -1
-        else: return 1
 
     def new_PID_scan(self): #function collecting data from all sensors, returning as list
         self.PID_calc=0 #clear list, ready for data

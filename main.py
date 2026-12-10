@@ -5,13 +5,6 @@ from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
 
 
-def calculate_speed_m_s(distance_m, elapsed_ns):
-    if elapsed_ns <= 0:
-        raise ValueError("elapsed_ns must be greater than zero")
-    return distance_m / (elapsed_ns / 1_000_000_000)
-
-
-
 sensor1_pin = 28
 sensor1_led_pin = 27
 sensor2_pin = 26
