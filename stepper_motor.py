@@ -66,9 +66,6 @@ class StepperMotor:
             output.duty_u16(int(duty_cycle * 65535))
 
     def step_once(self, direction="forward"):
-        if direction not in ("forward", "backward"):
-            raise ValueError("Fehler: Retningen skal være 'forward' eller 'backward'.")
-
         self._set_pwm_step(self.pwm_sequence[self.step_index])
         if direction == "forward":
             self.step_index = (self.step_index + 1) % len(self.sequence)

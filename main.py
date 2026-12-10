@@ -21,7 +21,7 @@ motorleftfull.set_step_mode("full")
 motorrightfull.set_step_mode("full")
 
 
-robot = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
+robot = differentieldrive(motorleftfull, motorrightfull)
 
 sensors = Multiplexer_data(0)
 
@@ -37,7 +37,7 @@ _thread.start_new_thread(scan_sensors, ())
 
 try:
     while True:
-        robot.acumelator_drive(sensors.PID_gloval)
+        robot.acumelator_drive(0)
         
 finally:
     scan_running = False
