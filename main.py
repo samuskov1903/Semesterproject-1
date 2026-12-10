@@ -50,22 +50,3 @@ finally:
     scan_running = False
     robot.stop()"""
 
-left_steps_start = motorleftfull.total_steps
-right_steps_start = motorrightfull.total_steps
-start_ns = time_ns()
-
-for _ in range(1000):
-    robot.acumelator_drive(sensors.PID_gloval)
-
-elapsed_ns = time_ns() - start_ns
-print("Loop took", elapsed_ns / 1_000_000_000, "seconds")
-
-left_steps = motorleftfull.total_steps - left_steps_start
-right_steps = motorrightfull.total_steps - right_steps_start
-average_steps = (left_steps + right_steps) / 2
-steps_per_meter = robot.cm_to_steps(100)
-distance_m = average_steps / steps_per_meter
-print("Estimated speed:", calculate_speed_m_s(distance_m, elapsed_ns), "m/s")
-
-
-robot.stop()
