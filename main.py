@@ -1,5 +1,5 @@
 import _thread
-from time import sleep, time_ns
+from time import sleep, time_ns, sleep_us
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
@@ -11,8 +11,8 @@ rightmotor_pins = [4, 5, 6, 7]
 
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=1)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=1)
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.8)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.8)
 motorleftfull.set_step_mode("full")
 motorrightfull.set_step_mode("full")
 
@@ -31,9 +31,11 @@ def scan_sensors():
 
 _thread.start_new_thread(scan_sensors, ())
 
+
 try:
     while True:
-        robot.acumelator_drive(0)
+        robot.acumelator_drive(sensors.PID_gloval)
+        sleep_us(200)
         
 finally:
     scan_running = False
