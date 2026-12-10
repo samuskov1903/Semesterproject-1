@@ -1,9 +1,15 @@
-from time import sleep, sleep_ms, time, time_ns, ticks_ms
-from sensor import Sensor
+import _thread
+from time import sleep, time_ns
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
-from Navigation import Navigation
 from multiplexer_data import Multiplexer_data
+
+
+def calculate_speed_m_s(distance_m, elapsed_ns):
+    if elapsed_ns <= 0:
+        raise ValueError("elapsed_ns must be greater than zero")
+    return distance_m / (elapsed_ns / 1_000_000_000)
+
 
 
 sensor1_pin = 28
@@ -14,44 +20,33 @@ leftmotor_pins = [0, 1, 2, 3]
 rightmotor_pins = [4, 5, 6, 7]
 wheel_diameter = 8.6
 wheel_base = 24.5
-log_file = "turns.txt"
 
 
-ldrleft = Sensor(sensor1_pin, sensor1_led_pin)
-ldrleft.light_led("on")
-ldrright = Sensor(sensor2_pin, sensor2_led_pin)
-ldrright.light_led("on")
-
-
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.2)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.2)
-motorleftmicro = StepperMotor(leftmotor_pins, pwm_pct=0.2)
-motorrightmicro = StepperMotor(rightmotor_pins, pwm_pct=0.2)
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=1)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=1)
 motorleftfull.set_step_mode("full")
 motorrightfull.set_step_mode("full")
-motorleftmicro.set_step_mode(4)
-motorrightmicro.set_step_mode(4)
 
 
+robot = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
 
-robotfull = differentieldrive(
-    motorleftfull,
-    motorrightfull,
-    wheel_diameter,
-    wheel_base
-)
-robotmicro = differentieldrive(
-    motorleftmicro, 
-    motorrightmicro, 
-    wheel_diameter, 
-    wheel_base)
-rute = Navigation(14)
+sensors = Multiplexer_data(0)
 
-#for i in rute.rute3tilbage :
-#    print(i)
-#   robotfull.drive_to_junction(i, 0.005, robotmicro, ldrleft, ldrright)
+scan_running = True
 
-#sleep(2)
-#robotfull.turn_on_point_robot_angle(180, "left", 0.01)
+def scan_sensors():
+    global scan_error
+    while scan_running:
+        sensors.new_PID_scan()
 
-robotmicro.turn_curve_bedre(2, 0.002, 0.0023)
+
+_thread.start_new_thread(scan_sensors, ())
+
+try:
+    while True:
+        robot.acumelator_drive(sensors.PID_gloval)
+        
+finally:
+    scan_running = False
+    robot.stop()
+
