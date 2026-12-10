@@ -4,14 +4,10 @@ import math
 
 # Coordinate the two stepper motors for driving and turning.
 class differentieldrive :
-    def __init__(self, left, right, wheel_dia, wheel_base):
+    def __init__(self, left, right):
         # Store the motors and the wheel measurements.
         self.motorleft = left
         self.motorright = right
-        self.wheel_dia = wheel_dia
-        self.wheel_base = wheel_base
-        self.wheel_circumfrence = self.wheel_base * math.pi
-        self.wheel_rev = self.wheel_circumfrence/(self.wheel_dia*math.pi)
         self.count_R = float(0)
         self.count_L = float(0)
 
