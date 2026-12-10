@@ -1,6 +1,3 @@
-from time import sleep, time, time_ns, ticks_ms, ticks_us
-import math
-
 
 # Coordinate the two stepper motors for driving and turning.
 class differentieldrive :

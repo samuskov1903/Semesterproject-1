@@ -5,14 +5,10 @@ from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
 
 
-sensor1_pin = 28
-sensor1_led_pin = 27
-sensor2_pin = 26
-sensor2_led_pin = 22
+
 leftmotor_pins = [0, 1, 2, 3]
 rightmotor_pins = [4, 5, 6, 7]
-wheel_diameter = 8.6
-wheel_base = 24.5
+
 
 
 motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=1)
