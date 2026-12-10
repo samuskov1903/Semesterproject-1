@@ -192,9 +192,9 @@ class differentieldrive :
         self.count_L += 1
 
         if adjust > 0:
-            self.count_L = self.count_L - abs(adjust)
+            self.count_L -= adjust
         elif adjust < 0:
-            self.count_R = self.count_R - abs(adjust)
+            self.count_R += adjust
 
         if self.count_R >= 1:
             self.motorright.step_once("forward")
@@ -203,4 +203,3 @@ class differentieldrive :
         if self.count_L >= 1:
             self.motorleft.step_once("forward")
             self.count_L -= 1 
-        
