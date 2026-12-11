@@ -1,5 +1,5 @@
 import _thread
-from time import sleep, time_ns
+from time import sleep, time_ns, sleep_us
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
@@ -45,7 +45,7 @@ _thread.start_new_thread(scan_sensors, ())
 try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
-        
+        sleep_us(150)
 finally:
     scan_running = False
     robot.stop()
