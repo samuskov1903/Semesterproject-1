@@ -2,7 +2,7 @@
 # Coordinate the two stepper motors for driving and turning.
 class differentieldrive :
     def __init__(self, left, right):
-        # Store the motors and the wheel measurements.
+        #sets object variables
         self.motorleft = left
         self.motorright = right
         self.count_R = float(0)
@@ -16,7 +16,7 @@ class differentieldrive :
         
     
     def acumelator_drive(self, adjust):
-
+        # Use accumulator counters to distribute steering adjustments over individual steps.
         self.count_R += 1
         self.count_L += 1
 
