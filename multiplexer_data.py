@@ -15,7 +15,7 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[-3,-2,-1,1,3, 4]
+        self.PID_value_list=[-6,-2,-1,1,2, 6]
         self.PID_gloval=0
         self.PID_calc=0
 
@@ -30,10 +30,18 @@ class Multiplexer_data:
         for i in range(self.sensor_count): #repeat for every sensor
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
-        self.PID_calc/=130000
+            self.PID_calc+=self.sensor_pin.read_u16()*(2*i-5)
+            #self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
+        self.PID_calc/=220000
         if self.PID_calc<1 and self.PID_calc>-1: self.PID_gloval=self.PID_calc
         elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1
 
-
+    def scan_all_sensors(self): #function collecting data from all sensors, returning as list
+            sensor_data=[] #clear list, ready for data
+            for i in range(self.sensor_count): #repeat for every sensor
+                self.select_pinners(i,self.s_pins)
+                sleep_us(self.delay_us) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
+                sensor_data.append(self.sensor_pin.read_u16()) #append sensor data, n'th sensor outputs to n'th slot in list
+            return sensor_data #returns list of all data ready for processing
+    

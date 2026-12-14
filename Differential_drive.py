@@ -16,6 +16,7 @@ class differentieldrive :
         
     
     def acumelator_drive(self, adjust):
+        adjust = max(-1.0, min(1.0, adjust * 1.2))
         # Use accumulator counters to distribute steering adjustments over individual steps.
         self.count_R += 1
         self.count_L += 1
@@ -34,6 +35,7 @@ class differentieldrive :
             self.count_L -= 1 
 
     def acum_drive_slow(self, adjust, delay):
+        adjust = max(-1.0, min(1.0, adjust * 1.4))
         self.count_R += 1
         self.count_L += 1
         self.delay = delay
@@ -51,7 +53,4 @@ class differentieldrive :
             self.motorleft.step_once("forward")
             self.count_L -= 1 
             
-        if abs(adjust) > 0.5:
-            self.delay += 10000
-        
         sleep_us(self.delay)
