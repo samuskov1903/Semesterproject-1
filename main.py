@@ -28,16 +28,22 @@ def scan_sensors():
     while scan_running:
         sensors.new_PID_scan()
 
-
 _thread.start_new_thread(scan_sensors, ())
 
 
+
+
 try:
+    """for i in range(100):
+        robot.acumelator_drive(sensors.PID_gloval)
+        sleep_us(700)
+    for i in range(100):
+        robot.acumelator_drive(sensors.PID_gloval)
+        sleep_us(500)
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(200)
-        
+        sleep_us(170)"""
 finally:
     scan_running = False
     robot.stop()
-
+    
