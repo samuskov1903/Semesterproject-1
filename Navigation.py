@@ -62,11 +62,11 @@ class Navigation:
         self.rute2tilbage = ["backward180", "left", "straight", 
                             "straight", "left", "end"]
         self.rute3frem = ["backward180", "right", "straight",
-                          "straight", "straight", "right45", 
-                          "left45", "right", "end"]
-        self.rute3tilbage = ["backward180", "left", "right45"
-                             "left45", "straight", "straight",
-                              "straight", "right", "end"]
+                          "left", "right", "right45", 
+                          "right45", "straight", "end"]
+        self.rute3tilbage = ["backward180", "left45",
+                             "left", "right", "straight",
+                              "left", "end"]
         self.rute4frem = ["backward180", "straight", "straight",
                           "right", "left", "straight", "end"]
         self.rute4tilbage = ["backward180", "straight", "right",

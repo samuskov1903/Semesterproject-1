@@ -1,16 +1,9 @@
 import _thread
-from time import sleep, time_ns
+from time import sleep, time_ns, sleep_us
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
-
-
-def calculate_speed_m_s(distance_m, elapsed_ns):
-    if elapsed_ns <= 0:
-        raise ValueError("elapsed_ns must be greater than zero")
-    return distance_m / (elapsed_ns / 1_000_000_000)
-
-
+from Navigation import Navigation
 
 sensor1_pin = 28
 sensor1_led_pin = 27
@@ -18,19 +11,26 @@ sensor2_pin = 26
 sensor2_led_pin = 22
 leftmotor_pins = [0, 1, 2, 3]
 rightmotor_pins = [4, 5, 6, 7]
-wheel_diameter = 8.6
-wheel_base = 24.5
+wheel_diameter = 9.47
+wheel_base = 23.5
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=1)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=1)
-motorleftfull.set_step_mode("full")
-motorrightfull.set_step_mode("full")
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.2)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.2)
+motorleftfull.set_step_mode(4)
+motorrightfull.set_step_mode(4)
+motorleftmicro = StepperMotor(leftmotor_pins, pwm_pct=0.2)
+motorrightmicro = StepperMotor(rightmotor_pins, pwm_pct=0.2)
+motorleftmicro.set_step_mode(4)
+motorrightmicro.set_step_mode(4)
 
 
-robot = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
 
-sensors = Multiplexer_data(0)
+
+
+robotfull = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
+robotmicro = differentieldrive(motorleftmicro, motorrightmicro, wheel_diameter, wheel_base)
+sensors = Multiplexer_data(20, 8 , [18, 19, 22], 26, [9,10])
 
 scan_running = True
 
@@ -38,15 +38,41 @@ def scan_sensors():
     global scan_error
     while scan_running:
         sensors.new_PID_scan()
+        sensors.scan_selected_sensors([0,7])
+
 
 
 _thread.start_new_thread(scan_sensors, ())
 
-try:
-    while True:
-        robot.acumelator_drive(sensors.PID_gloval)
-        
+threshold = 40000
+delay = 0.002
+ruter = Navigation(27)
+sleep(2) 
+
+
+try : 
+    for _ in ruter.rutestart:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute1frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute1tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute2frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute2tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute3frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute3tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute4frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute4tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute5frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    for _ in ruter.rute5tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
 finally:
     scan_running = False
-    robot.stop()
-
+    robotfull.stop()

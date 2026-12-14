@@ -184,7 +184,84 @@ class differentieldrive :
             self.move_dist(5, "backward", delay)
             self.turn_on_point_robot_angle(180, "left", delay)
         self.stop()
+    def acumelator_drive(self, adjust):
+
+        self.count_R += 1
+        self.count_L += 1
+
+        if adjust > 0:
+            self.count_L -= adjust
+        elif adjust < 0:
+            self.count_R += adjust
+
+        if self.count_R >= 1:
+            self.motorright.step_once("forward")
+            self.count_R -= 1
         
+        if self.count_L >= 1:
+            self.motorleft.step_once("forward")
+            self.count_L -= 1 
+    def drive_to_junction_bedre(self, direction, delay, robotmicro, sensors,threshold, sensor_wheel_distance=24.5):
+        turned = False
+        cnt = 0
+        if direction == "left" :
+            while turned == False:
+                if sensors.sensor_data_liste[1] > threshold:
+                    self.move_dist(sensor_wheel_distance, "forward", delay)
+                    robotmicro.turn_on_point_robot_angle(90, "left", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval)                
+                sleep(delay)
+        elif direction == "right" :
+            while turned == False:
+                if sensors.sensor_data_liste[0] > threshold:
+                    self.move_dist(sensor_wheel_distance, "forward", delay)
+                    robotmicro.turn_on_point_robot_angle(90, "right", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval) 
+                sleep(delay)
+        elif direction == "left45" :
+            while turned == False:
+                if sensors.sensor_data_liste[1] > threshold:
+                    self.move_dist(sensor_wheel_distance, "forward", delay)
+                    robotmicro.turn_on_point_robot_angle(70, "left", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval) 
+                sleep(delay)
+        elif direction == "right45" :
+            while turned == False:
+                if sensors.sensor_data_liste[0] > threshold:
+                    self.move_dist(sensor_wheel_distance, "forward", delay)
+                    robotmicro.turn_on_point_robot_angle(70, "right", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval)
+                sleep(delay)
+        elif direction == "end" :
+            while turned == False:
+                if sensors.sensor_data_liste[1] > threshold or sensors.sensor_data_liste[0] > threshold:
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval)
+                sleep(delay)
+        elif direction == "straight" :
+            while turned == False:
+                if sensors.sensor_data_liste[1] > threshold or sensors.sensor_data_liste[0] > threshold:
+                    self.move_dist(6, "forward", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval)
+                sleep(delay)
+        elif direction == "backward180":
+            self.turn_on_point_robot_angle(180, "left", delay)
+            self.move_dist(sensor_wheel_distance, "backward", delay)
+        elif direction == "test":
+            while turned == False:
+                if sensors.sensor_data_liste[0] > threshold:
+                    self.move_dist(6, "forward", delay)
+                    self.turn_on_wheel_robot_angle(10, "left", delay)
+                    turned = True
+                self.acumelator_drive(sensors.PID_gloval)
+                sleep(delay)
+        self.stop()
+"""        
     def race_car_drive(self,duration, adjust):
         time_end=time()+duration
         while time_end > time():
@@ -204,21 +281,4 @@ class differentieldrive :
                 if accumulator_right>1:
                     right_motor.step_once()
                     accumulator_right = accumulator_right -1
-                    
-    def acumelator_drive(self, adjust):
-
-        self.count_R += 1
-        self.count_L += 1
-
-        if adjust > 0:
-            self.count_L -= adjust
-        elif adjust < 0:
-            self.count_R += adjust
-
-        if self.count_R >= 1:
-            self.motorright.step_once("forward")
-            self.count_R -= 1
-        
-        if self.count_L >= 1:
-            self.motorleft.step_once("forward")
-            self.count_L -= 1 
+"""                 

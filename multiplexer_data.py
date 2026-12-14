@@ -5,7 +5,7 @@ from time import sleep_us
 class Multiplexer_data:
     """Run through the selected multiplexer outputs"""
 
-    def __init__(self, delay_us=20,  sensor_count=6, SelectorPins=[22,26,27],read_pin=28,Activated_Pins=[18,19],Switch_value=35000):
+    def __init__(self, delay_us=45,  sensor_count=6, SelectorPins=[22,26,27],read_pin=28,Activated_Pins=[18,19],Switch_value=37000):
         self.s_pins = [Pin(i,Pin.OUT) for i in SelectorPins]
         self.sensor_count=sensor_count
         self.sensor_pin = ADC(read_pin)
@@ -16,9 +16,11 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[-6,-2,-1,1,2,6]
+        self.PID_value_list=[0,-4,-2,-1,1,3,5,6]
         self.PID_gloval=0
         self.PID_calc=0
+        self.temp_sensor_data_liste = 0
+        self.sensor_data_liste = []
 
     def select_pinners(self, p, pins): #function for selecting "p"th output in the multiplexer (remember to count from zero)
         bin_output = '{0:03b}'.format(p) #converting the output number to binary for multiplex select
@@ -31,12 +33,13 @@ class Multiplexer_data:
         return self.sensor_pin.read_u16()
 
     def scan_selected_sensors(self,sensors):
-        sensor_data=[]
+        self.temp_sensor_data_liste=[]
         for i in sensors:
             self.select_pinners(i,self.s_pins)
             sleep_us(self.delay_us)
-            sensor_data.append(self.sensor_pin.read_u16())
-        return sensor_data
+            self.temp_sensor_data_liste.append(self.sensor_pin.read_u16())
+        self.sensor_data_liste = self.temp_sensor_data_liste
+        return self.sensor_data_liste
 
     def scan_all_sensors(self): #function collecting data from all sensors, returning as list
         sensor_data=[] #clear list, ready for data
@@ -79,9 +82,9 @@ class Multiplexer_data:
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
             self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
-        self.PID_calc/=300000
+        self.PID_calc/=100000
         if self.PID_calc<1 and self.PID_calc>-1: self.PID_gloval=self.PID_calc
-        elif self.PID_calc>-1: self.PID_gloval=-1
+        elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1
 
 
