@@ -11,8 +11,8 @@ rightmotor_pins = [4, 5, 6, 7]
 
 
 
-motorleft = StepperMotor(leftmotor_pins, pwm_pct=0.8)
-motorright = StepperMotor(rightmotor_pins, pwm_pct=0.8)
+motorleft = StepperMotor(leftmotor_pins, pwm_pct=0.4)
+motorright = StepperMotor(rightmotor_pins, pwm_pct=0.4)
 motorleft.set_step_mode("full")
 motorright.set_step_mode("full")
 
@@ -27,21 +27,30 @@ def scan_sensors():
     while scan_running:
         sensors.new_PID_scan()
 
-_thread.start_new_thread(scan_sensors, ())
+#_thread.start_new_thread(scan_sensors, ())
 
 
 
 
 try:
-    """for i in range(100):
-        robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(700)
-    for i in range(100):
-        robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(500)
+    """    for i in range(100):
+            robot.acumelator_drive(sensors.PID_gloval)
+            sleep_us(700)
+        for i in range(100):
+            robot.acumelator_drive(sensors.PID_gloval)
+            sleep_us(500)
+        while True:
+            robot.acumelator_drive(sensors.PID_gloval)
+            sleep_us(170)
+    
     while True:
-        robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(170)"""
+            robot.acum_drive_slow(sensors.PID_gloval, 10000)
+            """
+            
+    while True:
+        print(sensors.)
+        
+
 finally:
     scan_running = False
     robot.stop()
