@@ -1,5 +1,4 @@
 from machine import Pin, PWM
-from time import sleep
 
 class StepperMotor:
     def __init__(self, pins, pwm_pct=0.15, frequency=20_000):

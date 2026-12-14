@@ -10,7 +10,6 @@ class Multiplexer_data:
         self.sensor_count=sensor_count
         self.sensor_pin = ADC(read_pin)
         self.sensor_data=[]
-        self.delay_us = delay_us
         self.activated_pins=[Pin(i,Pin.OUT) for i in Activated_Pins]
         self.delay_us=delay_us
         self.switch_value=Switch_value

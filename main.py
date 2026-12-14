@@ -11,20 +11,19 @@ rightmotor_pins = [4, 5, 6, 7]
 
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.8)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.8)
-motorleftfull.set_step_mode("full")
-motorrightfull.set_step_mode("full")
+motorleft = StepperMotor(leftmotor_pins, pwm_pct=0.8)
+motorright = StepperMotor(rightmotor_pins, pwm_pct=0.8)
+motorleft.set_step_mode("full")
+motorright.set_step_mode("full")
 
 
-robot = differentieldrive(motorleftfull, motorrightfull)
+robot = differentieldrive(motorleft, motorright)
 
 sensors = Multiplexer_data(0)
 
 scan_running = True
 
 def scan_sensors():
-    global scan_error
     while scan_running:
         sensors.new_PID_scan()
 
