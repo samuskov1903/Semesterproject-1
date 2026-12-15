@@ -40,7 +40,7 @@ class Navigation:
         self.anden_rute_start_fra_p1 = ["backward180", "straight", "straight",
                                            "right", "straight", "left70", "test", 
                                            "left70", "end"]
-        self.anden_rute_start_fra_5 = ["backward180", "right", "right45", "left75", "left75", "end"]
+        self.anden_rute_start_fra_5 = ["backward180", "right", "right45", "left70", "left70", "end"]
         
         self.anden_rute_1_frem = ["backward180", "left70", "left", 
                                "left70","end"]
@@ -49,7 +49,7 @@ class Navigation:
                                   "right70", "end"]
         
         self.anden_rute_2_frem = ["backward180", "left70", "left", 
-                               "right70", "right", "end"]
+                               "right", "right", "end"]
         self.anden_rute_2_fremalt = ["backward180", "left70", "test" ,
                                   "left70", "left","left", "left", 
                                   "end" ]
@@ -86,5 +86,5 @@ class Navigation:
                            self.anden_rute_2_frem, self.anden_rute_2_tilbage,
                            self.anden_rute_3_frem, self.anden_rute_3_tilbage,
                            self.anden_rute_4_frem, self.anden_rute_4_tilbage,
-                           self.anden_rute_5_frem, self.anden_rute_5_tilbage,]
+                           self.anden_rute_5_frem]
         self.final_rute = [self.første_rute, self.anden_rute]
