@@ -1,11 +1,11 @@
-from machine import Pin, ADC
+from machine import Pin, ADC, PWM
 from time import sleep_us
 
-
+20, 8 , [19, 18, 22], 26, [9,10], 15
 class Multiplexer_data:
     """Run through the selected multiplexer outputs"""
 
-    def __init__(self, delay_us=45,  sensor_count=6, SelectorPins=[22,26,27],read_pin=28,Activated_Pins=[18,19],Switch_value=37000):
+    def __init__(self, delay_us=20,  sensor_count=8, SelectorPins=[19,18,22],read_pin=26,Activated_Pins=[9,10], magnet_pin = 15 , Switch_value=37000):
         self.s_pins = [Pin(i,Pin.OUT) for i in SelectorPins]
         self.sensor_count=sensor_count
         self.sensor_pin = ADC(read_pin)
@@ -16,11 +16,13 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[0,-4,-2,-1,1,3,5,6]
+        self.PID_value_list=[-6,-4,-1.5,-0.75,2,2.5,4.5,7]
         self.PID_gloval=0
         self.PID_calc=0
         self.temp_sensor_data_liste = 0
         self.sensor_data_liste = []
+        self.magnet_pin = PWM(Pin(magnet_pin, Pin.OUT))
+        self.magnet_status = False
 
     def select_pinners(self, p, pins): #function for selecting "p"th output in the multiplexer (remember to count from zero)
         bin_output = '{0:03b}'.format(p) #converting the output number to binary for multiplex select
@@ -82,9 +84,30 @@ class Multiplexer_data:
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
             self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
-        self.PID_calc/=100000
+        self.PID_calc/=150000
         if self.PID_calc<1 and self.PID_calc>-1: self.PID_gloval=self.PID_calc
         elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1
+    def toggle_magnet(self, procent=0.6) :
+        self.magnet_pin.freq(20000)
+        max = 1 << 16
+        if self.magnet_status == False:
+            self.magnet_pin.duty_u16(int(procent* max))
+            self.magnet_status = True 
+        elif self.magnet_status == True :
+            self.magnet_pin.duty_u16(0)
+            self.magnet_status = False
+    def turn_magnet(self, status, procent = 0.8):
+        max = 1 << 16
+        self.magnet_pin.freq(20000)
+        if status == "on":
+            self.magnet_pin.duty_u16(int(procent* max))
+            self.magnet_status = True
+        elif status == "off":
+            self.magnet_pin.duty_u16(0)
+            self.magnet_status = False
+
+
+
 
 

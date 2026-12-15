@@ -250,6 +250,7 @@ class differentieldrive :
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
         elif direction == "backward180":
+            self.move_dist(1, "backward", delay)
             self.turn_on_point_robot_angle(180, "left", delay)
             self.move_dist(sensor_wheel_distance, "backward", delay)
         elif direction == "test":

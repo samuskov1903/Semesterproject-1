@@ -30,7 +30,7 @@ motorrightmicro.set_step_mode(4)
 
 robotfull = differentieldrive(motorleftfull, motorrightfull, wheel_diameter, wheel_base)
 robotmicro = differentieldrive(motorleftmicro, motorrightmicro, wheel_diameter, wheel_base)
-sensors = Multiplexer_data(20, 8 , [18, 19, 22], 26, [9,10])
+sensors = Multiplexer_data(20, 8 , [19, 18, 22], 26, [9,10], 15)
 
 scan_running = True
 
@@ -43,13 +43,40 @@ def scan_sensors():
 
 
 _thread.start_new_thread(scan_sensors, ())
-
 threshold = 40000
 delay = 0.002
-ruter = Navigation(27)
+ruter = Navigation()
 sleep(2) 
 
+try:
+    robotfull.drive_to_junction_bedre("end", delay, robotmicro, sensors, threshold)
+    sleep(1)
+    sensors.turn_magnet("on", 1)    
+    sleep(1)
+    robotfull.drive_to_junction_bedre("backward180", delay, robotmicro, sensors, threshold)
+finally: 
+    robotfull.stop()
+    scan_running = False
+    sensors.turn_magnet("off")
+"""for _ in ruter.første_rute_3_tilbage :
+    robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+robotfull.stop()"""
 
+
+"""try :
+    for rute in ruter.første_rute:
+        for retning in rute :
+            robotfull.drive_to_junction_bedre(retning, delay, robotmicro,sensors,threshold)
+        sleep(1)
+        sensors.toggle_magnet(1)
+        sleep(1)
+finally: 
+    print("done")
+    sensors.turn_magnet("off")
+    robotfull.stop()"""
+
+
+"""
 try : 
     for _ in ruter.rutestart:
         robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
@@ -76,3 +103,4 @@ try :
 finally:
     scan_running = False
     robotfull.stop()
+"""
