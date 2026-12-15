@@ -16,7 +16,7 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[-6,-4,-1.5,-0.75,2,2.5,4.5,7]
+        self.PID_value_list=[-4,-6.25,-2.25,-1.5,1,2,6,4]
         self.PID_gloval=0
         self.PID_calc=0
         self.temp_sensor_data_liste = 0
@@ -84,7 +84,7 @@ class Multiplexer_data:
             self.select_pinners(i,self.s_pins)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
             self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
-        self.PID_calc/=150000
+        self.PID_calc/=200000
         if self.PID_calc<1 and self.PID_calc>-1: self.PID_gloval=self.PID_calc
         elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1

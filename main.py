@@ -48,32 +48,35 @@ delay = 0.002
 ruter = Navigation()
 sleep(2) 
 
-try:
-    robotfull.drive_to_junction_bedre("end", delay, robotmicro, sensors, threshold)
-    sleep(1)
-    sensors.turn_magnet("on", 1)    
-    sleep(1)
-    robotfull.drive_to_junction_bedre("backward180", delay, robotmicro, sensors, threshold)
+"""try:
+    for _ in ruter.anden_rute_5_frem:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
+    sleep(2)
+    for _ in ruter.anden_rute_5_tilbage:
+        robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
 finally: 
     robotfull.stop()
     scan_running = False
-    sensors.turn_magnet("off")
-"""for _ in ruter.første_rute_3_tilbage :
+    sensors.turn_magnet("off")"""
+"""for _ in ruter.anden_rute_2_tilbagealt :
     robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
 robotfull.stop()"""
 
+#while True: 
+#    print(sensors.PID_gloval)
 
-"""try :
-    for rute in ruter.første_rute:
-        for retning in rute :
-            robotfull.drive_to_junction_bedre(retning, delay, robotmicro,sensors,threshold)
-        sleep(1)
-        sensors.toggle_magnet(1)
-        sleep(1)
+try :
+    for dims in ruter.final_rute : 
+        for rute in dims:
+            for retning in rute :
+                robotfull.drive_to_junction_bedre(retning, delay, robotmicro,sensors,threshold)
+            sleep(0.5)
+            sensors.toggle_magnet(1)
+            sleep(0.5)
 finally: 
     print("done")
     sensors.turn_magnet("off")
-    robotfull.stop()"""
+    robotfull.stop()
 
 
 """
