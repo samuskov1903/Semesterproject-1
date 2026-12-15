@@ -36,14 +36,18 @@ _thread.start_new_thread(scan_sensors, ())
 try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
-        if sensors.PID_gloval<-0.8:
-            for _ in range(320):
+        if sensors.PID_gloval<-0.9:
+            for _ in range(500
+                           ):
                 motorleft.step_once()
                 #motorright.step_once("backwards")
                 sleep_us(400)
-            for _ in range(2800):
+            for _ in range(200):
+                robot.acumelator_drive(0)
+                sleep_us(250)
+            for _ in range(3300):
                 robot.acumelator_drive(sensors.PID_gloval)
-                sleep_us(200)
+                sleep_us(250)
 finally:
     scan_running = False
     robot.stop()

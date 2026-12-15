@@ -16,7 +16,7 @@ class differentieldrive :
         
     
     def acumelator_drive(self, adjust):
-        adjust = max(-1.0, min(1.0, adjust * 1.2))
+        #adjust = max(-1.0, min(1.0, adjust * 1.15))
         # Use accumulator counters to distribute steering adjustments over individual steps.
         self.count_R += 1
         self.count_L += 1
