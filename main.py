@@ -11,8 +11,8 @@ rightmotor_pins = [4, 5, 6, 7]
 
 
 
-motorleft = StepperMotor(leftmotor_pins, pwm_pct=0.4)
-motorright = StepperMotor(rightmotor_pins, pwm_pct=0.4)
+motorleft = StepperMotor(leftmotor_pins, pwm_pct=1)
+motorright = StepperMotor(rightmotor_pins, pwm_pct=1)
 motorleft.set_step_mode("full")
 motorright.set_step_mode("full")
 
@@ -72,38 +72,34 @@ finally:
     
 
 try:    
-    for _ in range(50): # 2nd straight
+    for ramp_step in range(1000):
+        delay_us = 2000 - (ramp_step * 1750 // 999)
         robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(1000)
-
-    for _ in range(50): # 2nd straight
-        robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(600)
-        
-    for _ in range(50): # 2nd straight
-        robot.acumelator_drive(sensors.PID_gloval)
-        sleep_us(400)
+        sleep_us(delay_us)
 
 
     while True:
             robot.acumelator_drive(sensors.PID_gloval)
-            sleep_us(300)
-            if sensors.red > 55000:
-                for _ in range(700): # up to big curve
-                    robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(800)
+            sleep_us(100)
+            if sensors.PID_gloval > -0.6:
                 for _ in range(2450): # big corner
                     robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(400)
-                for _ in range(1650): # 2nd straight
+                    sleep_us(100)
+                for _ in range(1350): # 2nd straight
                     robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(800)
-                for _ in range(2300): #blind curve
-                    robot.acumelator_drive(-0.24)
-                    sleep_us(600)
-                for _ in range(400): #finish straight
+                    sleep_us(100)
+                for _ in range(2200): #blind curve
+                    robot.acumelator_drive(-0.264)
+                    sleep_us(100)
+                for i in range(100):
+                    robot.acumelator_drive(sensors.PID_gloval*i/200-0.25*(1-i/200))
+                    sleep_us(500)
+                for _ in range(700): #finish straight
                     robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(600)
+                    sleep_us(300)
+                for _ in range(400):
+                    robot.acumelator_drive(sensors.PID_gloval)
+                    sleep_us(100)
 finally:
     scan_running = False
     robot.stop()
