@@ -60,3 +60,23 @@ class Multiplexer_data:
         elif self.PID_calc<-1: self.PID_gloval=-1
         else: self.PID_gloval=1
         return self.PID_gloval
+    
+    def PID_while(self): #function collecting data from all sensors, returning as list
+        self.PID_calc=0 #clear list, ready for data
+        red_sum = 0
+        for i in range(self.sensor_count): #repeat for every sensor
+            self.select_pinners(i,self.s_pins)
+            sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
+            reading = self.sensor_pin.read_u16()
+            self.PID_calc+=reading*(2*i-5)
+            #self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
+            if i == 0 or i == 5:
+                red_sum += reading
+                
+        self.red = red_sum
+        self.total = self.PID_calc
+        self.PID_calc/=183000
+        if abs(self.PID_calc)<1: self.PID_gloval=self.PID_calc
+        elif self.PID_calc<-1: self.PID_gloval=-1
+        else: self.PID_gloval=1
+        return self.PID_gloval, self.red
