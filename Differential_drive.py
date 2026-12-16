@@ -293,24 +293,19 @@ class differentieldrive :
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
         self.stop()
-"""        
-    def race_car_drive(self,duration, adjust):
-        time_end=time()+duration
-        while time_end > time():
-            while time_event<time_ns():
-                accumulator_left = accumulator_left + 1
-                accumulator_right = accumulator_right + 1
 
-                if pid_value>0:
-                    accumulator_left = accumulator_left - pid_value
-                else:
-                    accumulator_right = accumulator_right + pid_value
+    def drive_rute(self, rute, delay, robotmicro, sensors, threshold, junction_delay=0.1):
+        for retning in rute:
+            self.drive_to_junction_bedre(retning, delay, robotmicro, sensors, threshold)
+            sleep(junction_delay)
 
-                if accumulator_left>1:
-                    left_motor.step_once()
-                    accumulator_left = accumulator_left -1
+            
+    def drive_vej(self, vej, delay, robotmicro, sensors, threshold, junction_delay=0.1):
+        for rute in vej:
+            self.drive_rute(rute ,delay, robotmicro, sensors, threshold, junction_delay)
 
-                if accumulator_right>1:
-                    right_motor.step_once()
-                    accumulator_right = accumulator_right -1
-"""                 
+
+    def drive_bane(self, bane, delay, robotmicro, sensors, threshold, junction_delay=0.1):
+        for vej in bane : 
+            self.drive_vej(vej, delay, robotmicro, sensors, threshold, junction_delay)
+        self.stop()

@@ -42,11 +42,6 @@ def scan_sensors():
         sensors.scan_selected_sensors([0,7])
         sensors.new_PID_scan()
 
-testrute = ["backward180", "right", "left", 
-            "straight", "left70", "passleft",
-            "passleft", "passleft", "passleft",
-            "left70", "straight", "right", "left"]
-
 
 
 
@@ -81,9 +76,7 @@ try :
             for retning in rute : 
                 robotfull.drive_to_junction_bedre(retning, delay, robotmicro,sensors,threshold)
                 sleep(0.1)
-            sleep(0.5)
 finally: 
-    print("done")
     sensors.turn_magnet("off")
     robotfull.stop()
 """while True:

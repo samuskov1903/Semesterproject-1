@@ -34,6 +34,24 @@ class Navigation:
                             self.første_rute_4_frem, self.første_rute_4_tilbage,
                             self.første_rute_5_frem]
 
+
+        self.første_rute_backup_1 = [self.første_rute_start, 
+                                    self.første_rute_2_frem, self.første_rute_2_tilbage,
+                                    self.første_rute_3_frem, self.første_rute_3_tilbage,
+                                    self.første_rute_4_frem, self.første_rute_4_tilbage,
+                                    self.første_rute_5_frem ] 
+        
+        self.første_rute_backup_2 = [self.første_rute_start, 
+                                    self.første_rute_3_frem, self.første_rute_3_tilbage,
+                                    self.første_rute_4_frem, self.første_rute_4_tilbage,
+                                    self.første_rute_5_frem ] 
+
+        self.første_rute_backup_3 = [self.første_rute_start, 
+                                    self.første_rute_4_frem, self.første_rute_4_tilbage,
+                                    self.første_rute_5_frem]
+        self.første_rute_backup_4 = [self.første_rute_start, 
+                                    self.første_rute_5_frem] 
+
         
         self.anden_rute_start_fra_start = ["straight", "straight", "straight", "straight","left70",
                                             "passleft", "left70","endon"]
@@ -87,4 +105,43 @@ class Navigation:
                            self.anden_rute_3_frem, self.anden_rute_3_tilbage,
                            self.anden_rute_4_frem, self.anden_rute_4_tilbage,
                            self.anden_rute_5_frem]
+        self.anden_rute_backup_start = [self.anden_rute_start_fra_start,
+                           self.anden_rute_1_frem, self.anden_rute_1_tilbage,
+                           self.anden_rute_2_frem, self.anden_rute_2_tilbage,
+                           self.anden_rute_3_frem, self.anden_rute_3_tilbage,
+                           self.anden_rute_4_frem, self.anden_rute_4_tilbage,
+                           self.anden_rute_5_frem]
+        
+        self.anden_rute_backup_1 = [self.anden_rute_start_fra_start,
+                           self.anden_rute_2_frem, self.anden_rute_2_tilbage,
+                           self.anden_rute_3_frem, self.anden_rute_3_tilbage,
+                           self.anden_rute_4_frem, self.anden_rute_4_tilbage,
+                           self.anden_rute_5_frem]
+        
+        self.anden_rute_backup_2 = [self.anden_rute_start_fra_start,
+                           self.anden_rute_3_frem, self.anden_rute_3_tilbage,
+                           self.anden_rute_4_frem, self.anden_rute_4_tilbage,
+                           self.anden_rute_5_frem]
+
+        self.anden_rute_backup_3 = [ self.anden_rute_start_fra_start,
+                           self.anden_rute_4_frem, self.anden_rute_4_tilbage,
+                           self.anden_rute_5_frem]
+        
+        self.anden_rute_backup_4 = [ self.anden_rute_start_fra_start,
+                           self.anden_rute_5_frem]
+        
+        
+        
         self.final_rute = [self.første_rute, self.anden_rute]
+
+        self.final_rute_backup_1 = [self.første_rute_backup_1, self.anden_rute]
+        self.final_rute_backup_2 = [self.første_rute_backup_2, self.anden_rute]
+        self.anden_rute_backup_3 = [self.første_rute_backup_3, self.anden_rute]
+        self.anden_rute_backup_4 = [self.første_rute_backup_4, self.anden_rute]
+        self.anden_rute_backup_5 = [self.anden_rute_start_fra_start]
+        self.anden_rute_backup_6 = [self.anden_rute_backup_1]
+        self.anden_rute_backup_7 = [self.anden_rute_backup_2]
+        self.anden_rute_backup_8 = [self.anden_rute_backup_3]
+        self.anden_rute_backup_9 = [self.anden_rute_backup_4]
+        
+
