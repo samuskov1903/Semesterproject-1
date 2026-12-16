@@ -203,85 +203,92 @@ class differentieldrive :
             self.count_L -= 1 
     def drive_to_junction_bedre(self, direction, delay, robotmicro, sensors,threshold, sensor_wheel_distance=24.5):
         turned = False
-        cnt = 0
         if direction == "left" :
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(90, "left", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward", 2*delay)
+                    robotmicro.turn_on_point_robot_angle(90, "left", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)                
                 sleep(delay)
         elif direction == "right" :
             while turned == False:
                 if sensors.sensor_data_liste[0] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(90, "right", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward",2* delay)
+                    robotmicro.turn_on_point_robot_angle(90, "right", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval) 
                 sleep(delay)
         elif direction == "left70" :
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(70, "left", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward", 2*delay)
+                    robotmicro.turn_on_point_robot_angle(70, "left", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval) 
                 sleep(delay)
         elif direction == "right70" :
             while turned == False:
                 if sensors.sensor_data_liste[0] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(70, "right", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward", 2*delay)
+                    robotmicro.turn_on_point_robot_angle(70, "right", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
         elif direction == "left45" :
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(50, "left", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward", 2*delay)
+                    robotmicro.turn_on_point_robot_angle(50, "left", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval) 
                 sleep(delay)
         elif direction == "right45" :
             while turned == False:
                 if sensors.sensor_data_liste[0] > threshold:
-                    self.move_dist(sensor_wheel_distance, "forward", delay)
-                    robotmicro.turn_on_point_robot_angle(50, "right", delay)
+                    robotmicro.move_dist(sensor_wheel_distance, "forward", 2*delay)
+                    robotmicro.turn_on_point_robot_angle(50, "right", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
-        elif direction == "end" :
+        elif direction == "endon" :
+            sensors.turn_magnet("on", 1)
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold or sensors.sensor_data_liste[0] > threshold:
                     turned = True
-                self.acumelator_drive(sensors.PID_gloval)
+                robotmicro.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
+        elif direction == "endoff" :
+            while turned == False:
+                if sensors.sensor_data_liste[1] > threshold or sensors.sensor_data_liste[0] > threshold:
+                    turned = True
+                robotmicro.acumelator_drive(sensors.PID_gloval)
+                sleep(delay)
+            sensors.turn_magnet("off", 1)
         elif direction == "straight" :
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold or sensors.sensor_data_liste[0] > threshold:
-                    self.move_dist(6, "forward", delay)
+                    robotmicro.move_dist(6, "forward", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
         elif direction == "backward180":
-            self.move_dist(2, "backward", 2*delay)
-            self.turn_on_point_robot_angle(180, "left", delay)
-            self.move_dist(sensor_wheel_distance, "backward", delay)
+            robotmicro.move_dist(2, "backward", 4*delay)
+            robotmicro.turn_on_point_robot_angle(180, "left", 2*delay)
+            robotmicro.move_dist(sensor_wheel_distance, "backward", 2*delay)
         elif direction == "passright":
             while turned == False:
                 if sensors.sensor_data_liste[0] > threshold:
-                    self.move_dist(6, "forward", delay)
-                    self.turn_on_wheel_robot_angle(20, "left", delay)
+                    robotmicro.move_dist(6, "forward", 2*delay)
+                    robotmicro.turn_on_wheel_robot_angle(25, "left", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)
         elif direction == "passleft" :
             while turned == False:
                 if sensors.sensor_data_liste[1] > threshold:
-                    self.move_dist(6, "forward", delay)
-                    self.turn_on_wheel_robot_angle(20, "right", delay)
+                    robotmicro.move_dist(6, "forward", 2*delay)
+                    robotmicro.turn_on_wheel_robot_angle(25, "right", 2*delay)
                     turned = True
                 self.acumelator_drive(sensors.PID_gloval)
                 sleep(delay)

@@ -16,7 +16,7 @@ class Multiplexer_data:
         self.switch_value=Switch_value
         for i in self.activated_pins:
             i.value(1)
-        self.PID_value_list=[-4,-6.25,-2.25,-1.5,1,2,6,4]
+        self.PID_value_list=[0,-6,-4,-1,1.75,2.75,6.75,0]
         self.PID_gloval=0
         self.PID_calc=0
         self.temp_sensor_data_liste = 0
@@ -79,9 +79,12 @@ class Multiplexer_data:
         else: return 1
 
     def new_PID_scan(self): #function collecting data from all sensors, returning as list
+        pins = self.s_pins
         self.PID_calc=0 #clear list, ready for data
         for i in range(self.sensor_count): #repeat for every sensor
-            self.select_pinners(i,self.s_pins)
+            pins[0].value((i >> 2) & 1)
+            pins[1].value((i >> 1) & 1)
+            pins[2].value(i & 1)
             sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
             self.PID_calc+=self.sensor_pin.read_u16()*self.PID_value_list[i]
         self.PID_calc/=200000
@@ -107,7 +110,21 @@ class Multiplexer_data:
             self.magnet_pin.duty_u16(0)
             self.magnet_status = False
 
-
+    def new_new_PID_scan(self): #function collecting data from all sensors, returning as list
+        pins = self.s_pins
+        sensor_pin = self.sensor_pin
+        total = 0
+        for i in range(self.sensor_count): #repeat for every sensor
+            pins[0].value((i >> 2) & 1)
+            pins[1].value((i >> 1) & 1)
+            pins[2].value(i & 1)
+            sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
+            total += sensor_pin.read_u16() * (2 * i - 7)
+        self.PID_calc = total / 200000
+        if abs(self.PID_calc)<1: self.PID_gloval=self.PID_calc
+        elif self.PID_calc<-1: self.PID_gloval=-1
+        else: self.PID_gloval=1
+        return self.PID_gloval
 
 
 

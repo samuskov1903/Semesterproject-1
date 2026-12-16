@@ -1,5 +1,5 @@
 import _thread
-from time import sleep, time_ns, sleep_us
+from time import sleep, time_ns
 from Differential_drive import differentieldrive
 from stepper_motor import StepperMotor
 from multiplexer_data import Multiplexer_data
@@ -15,10 +15,10 @@ wheel_diameter = 9.47
 wheel_base = 23.5
 
 
-motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.2)
-motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.2)
-motorleftfull.set_step_mode(4)
-motorrightfull.set_step_mode(4)
+motorleftfull = StepperMotor(leftmotor_pins, pwm_pct=0.3)
+motorrightfull = StepperMotor(rightmotor_pins, pwm_pct=0.3)
+motorleftfull.set_step_mode(3) 
+motorrightfull.set_step_mode(3)
 motorleftmicro = StepperMotor(leftmotor_pins, pwm_pct=0.2)
 motorrightmicro = StepperMotor(rightmotor_pins, pwm_pct=0.2)
 motorleftmicro.set_step_mode(4)
@@ -33,18 +33,26 @@ robotmicro = differentieldrive(motorleftmicro, motorrightmicro, wheel_diameter, 
 sensors = Multiplexer_data(20, 8 , [19, 18, 22], 26, [9,10], 15)
 
 scan_running = True
+test_tid = 0
+proces_tid = 0
 
 def scan_sensors():
     global scan_error
     while scan_running:
-        sensors.new_PID_scan()
         sensors.scan_selected_sensors([0,7])
+        sensors.new_PID_scan()
+
+testrute = ["backward180", "right", "left", 
+            "straight", "left70", "passleft",
+            "passleft", "passleft", "passleft",
+            "left70", "straight", "right", "left"]
+
 
 
 
 _thread.start_new_thread(scan_sensors, ())
 threshold = 40000
-delay = 0.002
+delay = 0.001
 ruter = Navigation()
 sleep(2) 
 
@@ -64,22 +72,26 @@ robotfull.stop()"""
 
 #while True: 
 #    print(sensors.PID_gloval)
+#    sleep(0.5)
+
 
 try :
-    for dims in ruter.final_rute : 
+    for dims in ruter.final_rute:
         for rute in dims:
-            for retning in rute :
+            for retning in rute : 
                 robotfull.drive_to_junction_bedre(retning, delay, robotmicro,sensors,threshold)
-            sleep(0.5)
-            sensors.toggle_magnet(1)
+                sleep(0.1)
             sleep(0.5)
 finally: 
     print("done")
     sensors.turn_magnet("off")
     robotfull.stop()
+"""while True:
+    robotfull.acumelator_drive(sensors.PID_gloval)"""
 
 
 """
+
 try : 
     for _ in ruter.rutestart:
         robotfull.drive_to_junction_bedre(_, delay, robotmicro, sensors, threshold)
