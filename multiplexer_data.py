@@ -45,18 +45,5 @@ class Multiplexer_data:
                 sensor_data.append(self.sensor_pin.read_u16()) #append sensor data, n'th sensor outputs to n'th slot in list
             return sensor_data #returns list of all data ready for processing
     
-    def new_new_PID_scan(self): #function collecting data from all sensors, returning as list
-        pins = self.s_pins
-        sensor_pin = self.sensor_pin
-        total = 0
-        for i in range(self.sensor_count): #repeat for every sensor
-            pins[0].value((i >> 2) & 1)
-            pins[1].value((i >> 1) & 1)
-            pins[2].value(i & 1)
-            sleep_us(1) #buffer time to allow pico to send signal to multiplex, and multiplex to switch output
-            total += sensor_pin.read_u16() * (2 * i - 5)
-        self.PID_calc = total / 200000
-        if abs(self.PID_calc)<1: self.PID_gloval=self.PID_calc
-        elif self.PID_calc<-1: self.PID_gloval=-1
-        else: self.PID_gloval=1
-        return self.PID_gloval
+    
+    
