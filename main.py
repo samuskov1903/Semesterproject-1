@@ -44,19 +44,25 @@ try:
                 sleep_us(375)
             for _ in range(800):
                 robot.acumelator_drive(sensors.PID_gloval)
-                sleep_us(550)
-            for _ in range(600): #last 1/3 of small curves
+                sleep_us(600)
+            for _ in range(550): #last 1/3 of small curves
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(400)
-            for _ in range(100):
+            for _ in range(150): # ramp up
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(250)
-            for _ in range(100):
+            for _ in range(100): #ramp up
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(150)
-            for _ in range(5500): # straight and big corner
+            for _ in range(1450): # straight
                 robot.acumelator_drive(sensors.PID_gloval)
-                sleep_us(100)
+                sleep_us(90)
+            for _ in range(2500): # big corner
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(110)
+            for _ in range(1450): # 2nd straight
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(90)
             for _ in range(50): # slow down for small curves
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(250)
