@@ -32,22 +32,31 @@ _thread.start_new_thread(scan_sensors, ())
 
 
 
-#sleep(3)
+sleep(1)
 
 try:
     while True:
         robot.acumelator_drive(sensors.PID_gloval)
         sleep_us(400)
         if sensors.PID_gloval<-0.95:
-            for _ in range(1850): # first 2/3 of small curves
+            for _ in range(1950): # first 2/3 of small curves
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(375)
-            for _ in range(1500): #last 1/3 of small curves
+            for _ in range(800):
                 robot.acumelator_drive(sensors.PID_gloval)
-                sleep_us(500)
-            for _ in range(5200): # straight and big corner
+                sleep_us(550)
+            for _ in range(600): #last 1/3 of small curves
                 robot.acumelator_drive(sensors.PID_gloval)
-                sleep_us(125)
+                sleep_us(400)
+            for _ in range(100):
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(250)
+            for _ in range(100):
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(150)
+            for _ in range(5500): # straight and big corner
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(100)
             for _ in range(50): # slow down for small curves
                 robot.acumelator_drive(sensors.PID_gloval)
                 sleep_us(250)
