@@ -136,12 +136,12 @@ class Navigation:
 
         self.final_rute_backup_1 = [self.første_rute_backup_1, self.anden_rute]
         self.final_rute_backup_2 = [self.første_rute_backup_2, self.anden_rute]
-        self.anden_rute_backup_3 = [self.første_rute_backup_3, self.anden_rute]
-        self.anden_rute_backup_4 = [self.første_rute_backup_4, self.anden_rute]
-        self.anden_rute_backup_5 = [self.anden_rute_start_fra_start]
-        self.anden_rute_backup_6 = [self.anden_rute_backup_1]
-        self.anden_rute_backup_7 = [self.anden_rute_backup_2]
-        self.anden_rute_backup_8 = [self.anden_rute_backup_3]
-        self.anden_rute_backup_9 = [self.anden_rute_backup_4]
-        
+        self.final_rute_backup_3 = [self.første_rute_backup_3, self.anden_rute]
+        self.final_rute_backup_4 = [self.første_rute_backup_4, self.anden_rute]
+        self.final_rute_backup_5 = [self.anden_rute_start_fra_start]
+        self.final_rute_backup_6 = [self.anden_rute_backup_1]
+        self.final_rute_backup_7 = [self.anden_rute_backup_2]
+        self.final_rute_backup_8 = [self.anden_rute_backup_3]
+        self.final_rute_backup_9 = [self.anden_rute_backup_4]
+
 
