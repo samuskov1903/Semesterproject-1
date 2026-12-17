@@ -42,27 +42,25 @@ try:
 
 
     while True:
-            robot.acumelator_drive(sensors.PID_gloval)
-            sleep_us(150)
-            if sensors.PID_gloval > -0.6:
-                for _ in range(2450): # big corner
-                    robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(150)
-                for _ in range(1350): # 2nd straight
-                    robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(150)
-                for _ in range(2300): #blind curve
-                    robot.acumelator_drive(-0.28)
-                    sleep_us(150)
-                for i in range(200):
-                    robot.acumelator_drive(sensors.PID_gloval*i/200-0.25*(1-i/200))
-                    sleep_us(250)
-                for _ in range(700): #finish straight
-                    robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(250)
-                for _ in range(400):
-                    robot.acumelator_drive(sensors.PID_gloval)
-                    sleep_us(150)
+        robot.acumelator_drive(sensors.PID_gloval)
+        sleep_us(150)
+        if sensors.PID_gloval < -0.4:
+            for _ in range(2450): # big corner
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(150)
+            for _ in range(900): # 2nd straight
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(100)
+            for _ in range(2300): #blind curve
+                robot.acumelator_drive(-0.29)
+                sleep_us(90)
+            for i in range(600):
+                robot.acumelator_drive(sensors.PID_gloval*i/600-0.28*(1-i/600))
+                sleep_us(120)
+            for _ in range(50): #finish straight
+                robot.acumelator_drive(sensors.PID_gloval)
+                sleep_us(120)
+
 finally:
     scan_running = False
     robot.stop()
